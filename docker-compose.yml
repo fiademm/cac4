@@ -1,0 +1,56 @@
+version: "3.8"
+services:
+  opa-pdp:
+    image: openpolicyagent/opa:latest
+    container_name: opa-pdp
+    volumes:
+      - ./policies:/policies
+    command:
+      - "run"
+      - "--server"
+      - "--set"
+      - "decision_logs.console=true"
+      - "/policies"
+    ports:
+      - "8181:8181"
+
+  pep-service:
+    build: ./pep
+    container_name: pep-service
+    ports:
+      - "8000:8000"
+    depends_on:
+      - opa-pdp
+      - attribute-provider
+
+  attribute-provider:
+    build: ./attr-provider
+    container_name: attribute-provider
+    ports:
+      - "8100:8100"
+
+  pap-ui:
+    build: ./pap-ui
+    container_name: pap-ui
+    ports:
+      - "3000:3000"
+
+  policy-translator:
+    build: ./policy-translator
+    container_name: policy-translator
+
+  test-harness:
+    build: ./test-harness
+    container_name: test-harness
+
+  pep:
+    build:
+      context: ./pep
+    container_name: pep
+    ports:
+      - "8000:8000"
+    environment:
+      - OPA_URL=http://opa-pdp:8181
+    depends_on:
+      opa-pdp:
+        condition: service_healthy
