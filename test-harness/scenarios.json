@@ -1,0 +1,1802 @@
+[
+  {
+    "name": "Alice can read document during business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "document"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T10:00:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Alice denied outside business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "document"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T22:00:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Eve denied write presentation outside business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T03:38:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Alice denied share spreadsheet outside business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T00:16:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Bob denied share document outside business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "document"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T00:36:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Dave can share image during business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T12:04:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Eve can read spreadsheet during business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T16:58:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Bob can write report during business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T12:05:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Carol can delete image during business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T12:19:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Eve denied update image outside business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T06:53:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Alice denied delete presentation outside business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T06:25:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Dave denied write spreadsheet outside business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T22:04:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Alice denied share document outside business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "document"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T23:58:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Dave can read spreadsheet during business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T10:40:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Alice can update image during business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T13:20:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Eve can delete image during business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T15:31:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Alice can read spreadsheet during business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T12:05:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Carol denied delete presentation outside business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T22:40:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Carol can update presentation during business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T16:21:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Eve denied delete document outside business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "document"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T08:42:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Carol denied write report outside business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T19:21:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Eve can write report during business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T13:27:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Bob denied read presentation outside business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T06:32:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Dave denied write report outside business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T08:43:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Carol can delete image during business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T16:09:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Bob denied write image outside business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T19:37:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Carol can share presentation during business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T16:42:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Carol can delete spreadsheet during business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T10:22:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Dave can read spreadsheet during business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T13:40:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Dave denied share report outside business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T22:10:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Bob denied update spreadsheet outside business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T01:12:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Alice denied delete document outside business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "document"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T06:41:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Carol denied delete presentation outside business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T01:04:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Carol can delete presentation during business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T12:47:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Dave can write document during business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "document"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T15:09:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Bob denied delete image outside business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T04:59:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Eve denied update spreadsheet outside business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T20:31:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Carol can delete presentation during business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T15:08:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Eve denied update spreadsheet outside business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T04:02:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Alice can update spreadsheet during business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T12:06:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Dave can share spreadsheet during business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T17:24:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Dave denied delete spreadsheet outside business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T01:54:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Carol can write spreadsheet during business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T15:33:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Bob denied read document outside business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "document"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T01:11:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Eve can delete presentation during business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T10:06:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Carol denied write spreadsheet outside business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T04:15:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Alice denied share report outside business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T03:33:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Bob denied update presentation outside business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T04:30:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Dave can write image during business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T10:40:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Alice denied read image outside business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T06:46:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Alice can delete image during business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T17:42:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Carol can write document during business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "document"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T16:37:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Bob denied share report outside business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T23:38:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Bob can update presentation during business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T16:34:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Bob denied update document outside business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "document"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T18:11:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Bob can write spreadsheet during business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T10:27:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Bob can write report during business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T17:47:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Dave denied delete report outside business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T07:58:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Carol denied read report outside business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T00:02:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Bob denied share spreadsheet outside business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T21:43:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Bob denied read document outside business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "document"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T07:50:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Eve denied delete image outside business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T08:34:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Dave can update presentation during business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T17:41:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Bob can read image during business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T17:02:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Carol can write spreadsheet during business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T10:57:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Alice denied write document outside business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "document"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T04:54:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Eve denied share presentation outside business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T21:12:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Bob can write spreadsheet during business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T12:09:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Carol denied write spreadsheet outside business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T02:27:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Eve denied read document outside business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "document"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T08:43:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Alice can update spreadsheet during business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T17:51:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Eve denied delete presentation outside business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T08:12:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Dave can read presentation during business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T14:35:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Bob denied share spreadsheet outside business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T06:19:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Dave denied read image outside business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T06:32:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Bob denied update image outside business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T22:58:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Alice can write report during business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T11:51:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Carol can delete report during business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T15:38:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Bob can read image during business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T15:29:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Dave can update document during business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "document"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T09:51:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Dave can update spreadsheet during business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T15:51:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Eve denied delete report outside business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T08:20:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Eve denied delete report outside business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T04:21:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Bob can share report during business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T17:23:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Bob can update presentation during business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T12:50:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Eve can read report during business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T11:50:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Eve can share report during business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T10:37:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Alice can share spreadsheet during business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "spreadsheet"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T13:18:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Carol denied share presentation outside business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "share",
+      "context": {
+        "timestamp": "2025-05-09T07:54:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Alice can read report during business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T17:11:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Bob denied update image outside business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "update",
+      "context": {
+        "timestamp": "2025-05-09T19:41:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Bob can read report during business hours",
+    "request": {
+      "subject": {
+        "username": "bob"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T13:33:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Eve can read presentation during business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T09:08:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Carol denied delete image outside business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T04:05:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Alice denied read image outside business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "read",
+      "context": {
+        "timestamp": "2025-05-09T04:27:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  },
+  {
+    "name": "Dave can write presentation during business hours",
+    "request": {
+      "subject": {
+        "username": "dave"
+      },
+      "resource": {
+        "type": "presentation"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T13:26:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Alice can write document during business hours",
+    "request": {
+      "subject": {
+        "username": "alice"
+      },
+      "resource": {
+        "type": "document"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T12:43:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Eve can delete report during business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "report"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T12:26:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Eve can write image during business hours",
+    "request": {
+      "subject": {
+        "username": "eve"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "write",
+      "context": {
+        "timestamp": "2025-05-09T16:05:00Z"
+      }
+    },
+    "expected": {
+      "access": true
+    }
+  },
+  {
+    "name": "Carol denied delete image outside business hours",
+    "request": {
+      "subject": {
+        "username": "carol"
+      },
+      "resource": {
+        "type": "image"
+      },
+      "action": "delete",
+      "context": {
+        "timestamp": "2025-05-09T21:51:00Z"
+      }
+    },
+    "expected": {
+      "access": false
+    }
+  }
+]

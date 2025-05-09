@@ -1,0 +1,4 @@
+{
+    "alice": {"user_id":"alice","role":"analyst","device_trusted":true,"department":"finance","environment_time":"2025-05-08T10:00:00Z"},
+    "bob":   {"user_id":"bob","role":"manager","device_trusted":false,"department":"hr","environment_time":"2025-05-08T22:00:00Z"}
+  }

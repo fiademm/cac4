@@ -1,0 +1,26 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'pep'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['pep:8000']
+
+  - job_name: 'backend'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['backend:8000']
+
+  - job_name: 'trustscore'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['trustscore-engine:8001']
+
+  # OPA does not expose /metrics by default. If you add an exporter or use the
+  # experimental Prometheus support in OPA, include it here:
+  - job_name: 'opa'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['opa-pdp:8181']

@@ -1,0 +1,29 @@
+{
+  "id": null,
+  "title": "Service Latency",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "PEP Request Latency",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(pep_request_latency_seconds_bucket[5m])) by (le))",
+          "legendFormat": "95th percentile"
+        }
+      ],
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 }
+    },
+    {
+      "type": "graph",
+      "title": "Backend Request Latency",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(backend_request_latency_seconds_bucket[5m])) by (le))"
+        }
+      ],
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 }
+    }
+  ],
+  "schemaVersion": 27,
+  "version": 1
+}

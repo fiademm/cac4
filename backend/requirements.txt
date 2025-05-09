@@ -1,0 +1,7 @@
+flask
+requests
+pytz
+prometheus_client
+psycopg2-binary
+SQLAlchemy
+

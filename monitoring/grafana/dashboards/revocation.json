@@ -1,0 +1,19 @@
+{
+  "id": null,
+  "title": "Revocation Reaction Time",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Time to Enforce Revocation",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(revocation_latency_seconds_bucket[5m])) by (le))",
+          "legendFormat": "95th percentile"
+        }
+      ],
+      "gridPos": { "x": 0, "y": 0, "w": 24, "h": 8 }
+    }
+  ],
+  "schemaVersion": 27,
+  "version": 1
+}

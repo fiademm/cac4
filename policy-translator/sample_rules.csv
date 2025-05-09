@@ -1,0 +1,3 @@
+name,role,department,action,start_hour,end_hour,min_trust
+finance_read,analyst,finance,read,9,17,80
+hr_write,manager,hr,write,8,18,90

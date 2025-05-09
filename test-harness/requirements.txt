@@ -1,0 +1,6 @@
+# Async HTTP client for smoke & revocation tests
+aiohttp==3.9.2
+# Locust for load testing
+locust==2.16.1
+# JSON schema validation (optional)
+jsonschema==4.17.3

@@ -1,56 +1,156 @@
-version: "3.8"
 services:
-  opa-pdp:
-    image: openpolicyagent/opa:latest
-    container_name: opa-pdp
-    volumes:
-      - ./policies:/policies
-    command:
-      - "run"
-      - "--server"
-      - "--set"
-      - "decision_logs.console=true"
-      - "/policies"
-    ports:
-      - "8181:8181"
 
-  pep-service:
-    build: ./pep
-    container_name: pep-service
+  # 1. Keycloak & Initialization
+  keycloak:
+    image: quay.io/keycloak/keycloak:20.0.3
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+    command: start-dev
     ports:
-      - "8000:8000"
+      - "8080:8080"
+
+  keycloak-init:
+    build: ./backend/keycloak_init
+    env_file: ./backend/keycloak_init/.env
     depends_on:
-      - opa-pdp
-      - attribute-provider
+      - keycloak
+    restart: "no"
 
+  # 2. Attribute Provider
   attribute-provider:
     build: ./attr-provider
     container_name: attribute-provider
     ports:
       - "8100:8100"
 
+  # 3. OPA (PDP)
+  opa-pdp:
+    build: ./opa
+    container_name: opa-pdp
+    ports:
+      - "8181:8181"
+    command: [
+      "run",
+      "--server",
+      "--addr=0.0.0.0:8181",  # Critical change
+      "--log-level=debug",
+      "/policies"
+    ]
+    healthcheck:
+      test: ["CMD-SHELL", "wget --spider -q http://localhost:8181/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # 4. Policy Enforcement Point
+  pep:
+    build: ./pep
+    container_name: pep
+    environment:
+      - OPA_URL=http://opa-pdp:8181
+    ports:
+      - "8001:8000"
+    depends_on:
+      - opa-pdp
+
+  # 5. Trust Score Engine
+  trustscore-engine:
+    build: ./trustscore-engine
+    container_name: trustscore-engine
+    ports:
+      - "7000:7000"    # /evaluate
+      - "8002:8001"    # /metrics
+    depends_on:
+      - attribute-provider
+
+  # 6. Flask Backend
+  backend:
+    build: ./backend
+    container_name: backend
+    environment:
+      - KEYCLOAK_SERVER=http://keycloak:8080
+      - REALM_NAME=zt-abe
+      - CLIENT_ID=flask-backend
+      - CLIENT_SECRET=super-secret-backend
+      - AUDIT_DATABASE_URI=postgresql://superset:superset@postgres:5432/superset_db
+    ports:
+      - "8000:8000"
+    depends_on:
+      - keycloak
+      - pep
+      - trustscore-engine
+      - postgres
+
+  # 7. PostgreSQL for Superset and Audit Logs
+  postgres:
+    image: postgres:14
+    container_name: postgres
+    environment:
+      POSTGRES_USER: superset
+      POSTGRES_PASSWORD: superset
+      POSTGRES_DB: superset_db
+    volumes:
+      - superset_db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  # 8. Superset
+  superset:
+    build: ./superset
+    container_name: superset
+    environment:
+      - SUPERSET_ENV=production
+      - SUPERSET_LOAD_EXAMPLES=no
+      - SUPERSET_DB_ENGINE=postgresql+psycopg2
+      - SUPERSET_DB_HOST=postgres
+      - SUPERSET_DB_PORT=5432
+      - SUPERSET_DB_USER=superset
+      - SUPERSET_DB_PASSWORD=superset
+      - SUPERSET_DB_NAME=superset
+    ports:
+      - "8088:8088"
+    depends_on:
+      - postgres
+
+  # 9. Prometheus
+  prometheus:
+    build: ./monitoring/prometheus
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    depends_on:
+      - pep
+      - backend
+      - trustscore-engine
+
+  # 10. Grafana
+  grafana:
+    build: ./monitoring/grafana
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+
+  # 11. PAP-UI
   pap-ui:
     build: ./pap-ui
     container_name: pap-ui
     ports:
-      - "3000:3000"
-
-  policy-translator:
-    build: ./policy-translator
-    container_name: policy-translator
+      - "3001:3000"
+    depends_on:
+      - opa-pdp
 
   test-harness:
     build: ./test-harness
     container_name: test-harness
-
-  pep:
-    build:
-      context: ./pep
-    container_name: pep
-    ports:
-      - "8000:8000"
-    environment:
-      - OPA_URL=http://opa-pdp:8181
     depends_on:
-      opa-pdp:
-        condition: service_healthy
+      - pep
+      - attribute-provider
+      - opa-pdp
+
+
+volumes:
+  superset_db_data:
+
